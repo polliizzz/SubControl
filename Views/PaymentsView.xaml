@@ -1,0 +1,26 @@
+<UserControl x:Class="SubControl.Views.PaymentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource CardBorderStyle}" Margin="0">
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="Фільтр:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBox Width="280" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Content="Скинути" Command="{Binding ClearFilterCommand}" Margin="8,3,0,9" />
+            </StackPanel>
+
+            <DataGrid ItemsSource="{Binding PaymentsView}" CanUserSortColumns="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding NextPaymentDate, StringFormat=dd.MM.yyyy}" Width="130" MinWidth="120" SortMemberPath="NextPaymentDate" />
+                    <DataGridTextColumn Header="Сервіс" Binding="{Binding ServiceName}" Width="2*" MinWidth="180" />
+                    <DataGridTextColumn Header="Категорія" Binding="{Binding Category}" Width="*" MinWidth="120" />
+                    <DataGridTextColumn Header="Сума" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="100" MinWidth="95" />
+                    <DataGridTextColumn Header="Валюта" Binding="{Binding Currency}" Width="80" MinWidth="75" />
+                    <DataGridTextColumn Header="Періодичність" Binding="{Binding BillingPeriod}" Width="140" MinWidth="130" />
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="115" MinWidth="105" />
+                    <DataGridTextColumn Header="Примітка" Binding="{Binding Note}" Width="2*" MinWidth="180" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Border>
+</UserControl>
